@@ -1,5 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { BookOpen, Heart, Users, Sprout, Trophy, Shield } from "lucide-react";
+// Import images from assets
+import img1 from "@/assets/IMG_0025-1-768x512.jpg";
+import img2 from "@/assets/IMG_0258-1-768x512.jpg";
+import img3 from "@/assets/IMG_0504-1-768x512.jpg";
+import img4 from "@/assets/IMG_0589-1-768x512.jpg";
+import img5 from "@/assets/IMG_0652-1-768x512.jpg";
+import img6 from "@/assets/IMG_0667-1-768x512.jpg";
+import img7 from "@/assets/IMG_0709-1-768x512.jpg";
+import img8 from "@/assets/IMG_0798-1-768x512.jpg";
+import img9 from "@/assets/IMG_1493-768x512.jpg";
+import img10 from "@/assets/IMG_7917-768x512.jpg";
+import img11 from "@/assets/IMG_8235-768x512.jpg";
+import img12 from "@/assets/IMG_9258-768x512.jpg";
+import img13 from "@/assets/N_25-768x512.jpg";
+import img14 from "@/assets/N_30-768x512.jpg";
+import img15 from "@/assets/nice-hall-768x509.jpg";
 
 const stats = [
   { value: 133, suffix: "+", label: "Students taught since 2016", icon: Users },
@@ -88,8 +104,16 @@ export default function HomeContent() {
   return (
     <>
       {/* Stats banner */}
-      <div ref={statsRef} className="bg-primary text-primary-foreground py-8">
-        <div className="max-w-6xl mx-auto px-4">
+      <div ref={statsRef} className="relative bg-primary text-primary-foreground py-12 overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <img 
+            src={img11} 
+            alt="Background" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-primary/90" />
+        <div className="relative max-w-6xl mx-auto px-4 z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-primary-foreground/20">
             {stats.map((s, i) => (
               <StatCard key={i} {...s} start={started} />
@@ -124,11 +148,15 @@ export default function HomeContent() {
                 </a>
               </div>
             </div>
-            <div className="relative">
-              <div className="rounded-2xl overflow-hidden shadow-card">
-                <img src="/placeholder.svg" alt="Nakayale Academy campus" className="w-full h-72 object-cover bg-muted" />
+            <div className="relative group">
+              <div className="rounded-2xl overflow-hidden shadow-card border-4 border-secondary/20 group-hover:border-secondary/40 transition-all duration-500 card-smooth">
+                <img 
+                  src={img1} 
+                  alt="Nakayale Academy campus" 
+                  className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700 ease-out" 
+                />
               </div>
-              <div className="absolute -bottom-4 -left-4 bg-secondary text-secondary-foreground p-5 rounded-xl shadow-lg">
+              <div className="absolute -bottom-4 -left-4 bg-secondary text-secondary-foreground p-5 rounded-xl shadow-lg transform group-hover:scale-110 group-hover:shadow-xl transition-all duration-500">
                 <div className="font-serif font-black text-3xl">2016</div>
                 <div className="text-xs font-bold uppercase tracking-wider">Founded</div>
               </div>
@@ -149,27 +177,48 @@ export default function HomeContent() {
             </h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s, i) => (
-              <div key={i} className="bg-card rounded-xl p-6 shadow-card border border-border hover:border-secondary/50 transition-all group">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 group-hover:bg-secondary/20 flex items-center justify-center mb-4 transition-colors">
-                  <s.icon className="w-6 h-6 text-primary group-hover:text-secondary-foreground transition-colors" />
+            {services.map((s, i) => {
+              const serviceImages = [img2, img3, img4, img5, img6, img7];
+              return (
+                <div key={i} className="bg-card rounded-xl overflow-hidden shadow-card border border-border hover:border-secondary/50 transition-all duration-500 group hover:shadow-2xl card-smooth">
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={serviceImages[i]} 
+                      alt={s.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute top-4 right-4 w-12 h-12 rounded-lg bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      <s.icon className="w-6 h-6 text-primary group-hover:text-secondary transition-colors duration-300" />
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h3 className="font-serif font-bold text-primary text-lg mb-2 group-hover:text-secondary transition-colors duration-300">{s.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{s.desc}</p>
+                  </div>
                 </div>
-                <h3 className="font-serif font-bold text-primary text-lg mb-2">{s.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Dream/Vision quote */}
-      <section className="py-16 md:py-20 px-4 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative py-16 md:py-20 px-4 overflow-hidden">
+        <div className="absolute inset-0">
+          <img 
+            src={img8} 
+            alt="Students at Nakayale" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-primary/85" />
+        </div>
+        <div className="relative max-w-4xl mx-auto text-center text-primary-foreground z-10">
           <div className="text-secondary text-5xl font-serif mb-4">"</div>
-          <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 leading-relaxed">
+          <h2 className="font-serif text-2xl md:text-3xl font-bold mb-4 leading-relaxed text-white">
             We dream of a world where all children have access to an education that will level the playing field and give them equal opportunities in life.
           </h2>
-          <p className="text-primary-foreground/70 font-medium">— Our Dream, Nakayale Private Academy</p>
+          <p className="text-primary-foreground/90 font-medium">— Our Dream, Nakayale Private Academy</p>
         </div>
       </section>
 
@@ -177,23 +226,43 @@ export default function HomeContent() {
       <section className="py-16 md:py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="rounded-2xl p-8 bg-secondary text-secondary-foreground flex flex-col gap-4">
-              <h3 className="font-serif text-2xl font-bold">Ready to Enrol a Child?</h3>
-              <p className="leading-relaxed opacity-90">
-                Education at Nakayale is 100% free. Fill out the application form and give a child the future they deserve.
-              </p>
-              <a href="/admissions" className="self-start px-6 py-3 bg-primary text-primary-foreground font-bold rounded hover:bg-primary-dark transition-colors">
-                Go to Admissions
-              </a>
+            <div className="relative rounded-2xl overflow-hidden group shadow-xl hover:shadow-2xl transition-all duration-500 card-smooth">
+              <div className="absolute inset-0">
+                <img 
+                  src={img9} 
+                  alt="Students learning" 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-secondary/95 group-hover:bg-secondary/90 transition-all duration-500" />
+              </div>
+              <div className="relative p-8 text-secondary-foreground flex flex-col gap-4 z-10">
+                <h3 className="font-serif text-2xl font-bold">Ready to Enrol a Child?</h3>
+                <p className="leading-relaxed opacity-90">
+                  Education at Nakayale is 100% free. Fill out the application form and give a child the future they deserve.
+                </p>
+                <a href="/admissions" className="self-start px-6 py-3 bg-primary text-primary-foreground font-bold rounded hover:bg-primary-dark transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                  Go to Admissions
+                </a>
+              </div>
             </div>
-            <div className="rounded-2xl p-8 bg-primary text-primary-foreground flex flex-col gap-4">
-              <h3 className="font-serif text-2xl font-bold text-secondary">Become a Partner</h3>
-              <p className="leading-relaxed opacity-90">
-                Your support changes lives. Join our growing family of partners and help us provide a future for Namibia's most vulnerable children.
-              </p>
-              <a href="/partner" className="self-start px-6 py-3 bg-secondary text-secondary-foreground font-bold rounded hover:bg-secondary-dark transition-colors">
-                Partner With Us
-              </a>
+            <div className="relative rounded-2xl overflow-hidden group shadow-xl hover:shadow-2xl transition-all duration-500 card-smooth">
+              <div className="absolute inset-0">
+                <img 
+                  src={img10} 
+                  alt="Partnership" 
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-primary/95 group-hover:bg-primary/90 transition-all duration-500" />
+              </div>
+              <div className="relative p-8 text-primary-foreground flex flex-col gap-4 z-10">
+                <h3 className="font-serif text-2xl font-bold text-secondary">Become a Partner</h3>
+                <p className="leading-relaxed opacity-90">
+                  Your support changes lives. Join our growing family of partners and help us provide a future for Namibia's most vulnerable children.
+                </p>
+                <a href="/partner" className="self-start px-6 py-3 bg-secondary text-secondary-foreground font-bold rounded hover:bg-secondary-dark transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                  Partner With Us
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a href="https://www.facebook.com/NakayaleAcademy/" target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground text-sm font-bold rounded hover:bg-secondary-dark transition-colors">
+                className="flex items-center gap-2 px-4 py-2 bg-secondary text-secondary-foreground text-sm font-bold rounded hover:bg-secondary-dark transition-all duration-300 hover:scale-105 hover:shadow-lg">
                 <Facebook className="w-4 h-4" /> Facebook
               </a>
             </div>
@@ -41,7 +41,7 @@ export default function Footer() {
                 ["Admissions", "/admissions"],
               ].map(([label, href]) => (
                 <li key={href}>
-                  <Link to={href} className="text-sm text-primary-foreground/80 hover:text-secondary transition-colors">
+                  <Link to={href} className="text-sm text-primary-foreground/80 hover:text-secondary transition-all duration-300 hover:translate-x-1 inline-block">
                     {label}
                   </Link>
                 </li>
@@ -58,12 +58,12 @@ export default function Footer() {
                 Etunda, Ruacana, Namibia
               </li>
               <li>
-                <a href="tel:+26465259606" className="flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-secondary transition-colors">
+                <a href="tel:+26465259606" className="flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-secondary transition-all duration-300 hover:translate-x-1">
                   <Phone className="w-4 h-4 text-secondary flex-shrink-0" /> +264 65 259 606
                 </a>
               </li>
               <li>
-                <a href="mailto:secretary@nakayale.academy" className="flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-secondary transition-colors">
+                <a href="mailto:secretary@nakayale.academy" className="flex items-center gap-2 text-sm text-primary-foreground/80 hover:text-secondary transition-all duration-300 hover:translate-x-1">
                   <Mail className="w-4 h-4 text-secondary flex-shrink-0" /> secretary@nakayale.academy
                 </a>
               </li>

@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { TrendingUp, Users, Award, BookOpen, BarChart2, Heart } from "lucide-react";
+// Import images
+import impactImg1 from "@/assets/IMG_9534-768x512.jpg";
+import impactImg2 from "@/assets/IMG_9510-768x512.jpg";
+import impactImg3 from "@/assets/IMG_9258-768x512.jpg";
+import impactImg4 from "@/assets/IMG_0895-768x512.jpg";
 
 function useCountUp(target: number, duration = 2000, start = false) {
   const [count, setCount] = useState(0);
@@ -47,11 +52,11 @@ const impactStats = [
 function StatBig({ icon: Icon, label, value, suffix, start }: any) {
   const count = useCountUp(value, 1800, start);
   return (
-    <div className="bg-card rounded-2xl p-8 shadow-card border border-border text-center hover:border-secondary/50 transition-all">
-      <div className="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4">
+    <div className="bg-card rounded-2xl p-8 shadow-card border border-border text-center hover:border-secondary/50 transition-all duration-500 card-smooth group">
+      <div className="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/20 group-hover:scale-110 transition-all duration-300">
         <Icon className="w-7 h-7 text-secondary" />
       </div>
-      <div className="font-serif font-black text-4xl text-primary mb-2">
+      <div className="font-serif font-black text-4xl text-primary mb-2 group-hover:text-secondary transition-colors duration-300">
         {count}{suffix}
       </div>
       <div className="text-sm text-muted-foreground font-medium">{label}</div>
@@ -93,6 +98,13 @@ export default function ImpactPage() {
       <section ref={statsRef} className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-serif text-3xl font-bold text-primary mb-10 text-center">Enrolment & Outcomes</h2>
+          <div className="mb-10 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={impactImg1} 
+              alt="Impact statistics" 
+              className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {impactStats.map((s) => (
               <StatBig key={s.label} {...s} start={started} />
@@ -106,7 +118,13 @@ export default function ImpactPage() {
         <div className="max-w-5xl mx-auto">
           <h2 className="font-serif text-3xl font-bold text-primary mb-3 text-center">Enrolment Growth Since 2016</h2>
           <p className="text-muted-foreground text-center mb-10">Year-by-year enrolment figures showing steady growth in our capacity to serve vulnerable children.</p>
-          
+          <div className="mb-10 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={impactImg2} 
+              alt="Enrolment growth" 
+              className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           {/* Bar chart */}
           <div className="bg-card rounded-2xl p-6 shadow-card border border-border">
             <div className="flex items-end justify-between gap-2 h-48 mb-3">
@@ -189,6 +207,13 @@ export default function ImpactPage() {
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="font-serif text-3xl font-bold text-primary mb-4">Community Projects — How We Give Back</h2>
+          <div className="mb-8 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={impactImg3} 
+              alt="Community projects" 
+              className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <p className="text-muted-foreground leading-relaxed mb-6">
             Nakayale's impact reaches far beyond the school walls. We provide support to other teachers in the region who often work in isolation, many under trees with no learning materials. We assist with basic physical resources, training, and support.
           </p>

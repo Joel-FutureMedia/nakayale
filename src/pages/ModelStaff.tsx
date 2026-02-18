@@ -1,20 +1,60 @@
 import { GraduationCap, Users, Star, BookOpen, Music, Dumbbell, Code, Leaf, ChefHat, Palette } from "lucide-react";
+// Import page images
+import modelImg1 from "@/assets/IMG_9962-768x512.jpg";
+import modelImg2 from "@/assets/N_150-768x512.jpg";
+import modelImg3 from "@/assets/IMG_9768-768x512.jpg";
+import modelImg4 from "@/assets/IMG_9734-768x512.jpg";
+// Import staff images
+import staffKabende from "@/assets/staff/Mr. I Kabende.jpg";
+import staffChagwambare from "@/assets/staff/Mr. K Chagwambare- Deputy Director.jpg";
+import staffMadidike from "@/assets/staff/Mr. S Madidike.jpg";
+import staffShanuna from "@/assets/staff/Mr. T Shanuna.jpg";
+import staffDeVilliers from "@/assets/staff/Mrs. Carmen deVilliers - Director.jpeg";
+import staffShoovaleka from "@/assets/staff/Mrs. J Shoovaleka-Principal.jpg";
+import staffChamanga from "@/assets/staff/Mrs. P Chamanga-HOD Junior Primary.jpg";
+import staffMulunga from "@/assets/staff/Ms. D Mulunga.jpg";
+import staffFlorian from "@/assets/staff/Ms. J Florian.jpg";
+import staffShaanika from "@/assets/staff/Ms. N Shaanika.jpeg";
+import staffNghifikwa from "@/assets/staff/Ms. O Nghifikwa.jpeg";
+import staffNambondi from "@/assets/staff/Ms. V Nambondi-HOD Senior Primary.jpg";
+import staffHaimbili from "@/assets/staff/Ms.F Haimbili.jpg";
+import staffMurangi from "@/assets/staff/Ms.L Murangi.jpg";
 
+// Map staff images by extracting name from filename
+// Each image filename contains the staff member's name
+const staffImageMap: Record<string, string> = {
+  "Mr. I Kabende": staffKabende,
+  "Mr. K Chagwambare": staffChagwambare,
+  "Mr. S Madidike": staffMadidike,
+  "Mr. T Shanuna": staffShanuna,
+  "Mrs. Carmen deVilliers": staffDeVilliers,
+  "Mrs. J Shoovaleka": staffShoovaleka,
+  "Mrs. P Chamanga": staffChamanga,
+  "Ms. D Mulunga": staffMulunga,
+  "Ms. J Florian": staffFlorian,
+  "Ms. N Shaanika": staffShaanika,
+  "Ms. O Nghifikwa": staffNghifikwa,
+  "Ms. V Nambondi": staffNambondi,
+  "Ms.F Haimbili": staffHaimbili,
+  "Ms.L Murangi": staffMurangi,
+};
+
+// Staff members array - updated to match actual staff images
 const staffMembers = [
-  { name: "Ms. Aino Nakashona", role: "Grade 1 Class Teacher", id: 1 },
-  { name: "Mr. David Hamutenya", role: "Grade 2 Class Teacher", id: 2 },
-  { name: "Ms. Helena Shikongo", role: "Grade 3 Class Teacher", id: 3 },
-  { name: "Mr. Johannes Ndjadi", role: "Grade 4 Class Teacher", id: 4 },
-  { name: "Ms. Ndapandula Iiyambo", role: "Grade 5 Class Teacher", id: 5 },
-  { name: "Mr. Paulus Shiimi", role: "Grade 6 Class Teacher", id: 6 },
-  { name: "Ms. Maria Nghifikepunye", role: "Grade 7 Class Teacher", id: 7 },
-  { name: "Mr. Thomas Oshivela", role: "STEM Coordinator", id: 8 },
-  { name: "Ms. Selma Nanghonga", role: "Arts & Music Teacher", id: 9 },
-  { name: "Mr. Abraham Hasheela", role: "Physical Education", id: 10 },
-  { name: "Ms. Victoria Iipinge", role: "English & Literacy", id: 11 },
-  { name: "Mr. Fillemon Nambala", role: "Agricultural Trainer", id: 12 },
-  { name: "Ms. Loide Nghituwamata", role: "Counsellor & Wellbeing", id: 13 },
-  { name: "Mr. Samuel Mwafila", role: "Hostel Supervisor", id: 14 },
+  { name: "Mrs. Carmen deVilliers", role: "Director", id: 1, imageKey: "Mrs. Carmen deVilliers" },
+  { name: "Mrs. J Shoovaleka", role: "Principal", id: 2, imageKey: "Mrs. J Shoovaleka" },
+  { name: "Mr. K Chagwambare", role: "Deputy Director", id: 3, imageKey: "Mr. K Chagwambare" },
+  { name: "Mrs. P Chamanga", role: "HOD Junior Primary", id: 4, imageKey: "Mrs. P Chamanga" },
+  { name: "Ms. V Nambondi", role: "HOD Senior Primary", id: 5, imageKey: "Ms. V Nambondi" },
+  { name: "Ms. D Mulunga", role: "Teacher", id: 6, imageKey: "Ms. D Mulunga" },
+  { name: "Ms. J Florian", role: "Teacher", id: 7, imageKey: "Ms. J Florian" },
+  { name: "Ms. N Shaanika", role: "Teacher", id: 8, imageKey: "Ms. N Shaanika" },
+  { name: "Ms. O Nghifikwa", role: "Teacher", id: 9, imageKey: "Ms. O Nghifikwa" },
+  { name: "Ms.F Haimbili", role: "Teacher", id: 10, imageKey: "Ms.F Haimbili" },
+  { name: "Ms.L Murangi", role: "Teacher", id: 11, imageKey: "Ms.L Murangi" },
+  { name: "Mr. I Kabende", role: "Teacher", id: 12, imageKey: "Mr. I Kabende" },
+  { name: "Mr. S Madidike", role: "Teacher", id: 13, imageKey: "Mr. S Madidike" },
+  { name: "Mr. T Shanuna", role: "Teacher", id: 14, imageKey: "Mr. T Shanuna" },
 ];
 
 const curriculum = [
@@ -47,13 +87,26 @@ function StaffCard({ member }: { member: typeof staffMembers[0] }) {
   const colors = ["bg-primary", "bg-secondary", "bg-primary-light"];
   const color = colors[member.id % colors.length];
   const initials = member.name.split(" ").map((n) => n[0]).join("").slice(0, 2);
+  
+  // Get staff image using the imageKey
+  const staffImage = member.imageKey ? staffImageMap[member.imageKey] : null;
 
   return (
-    <div className="bg-card rounded-xl p-5 shadow-card border border-border text-center hover:border-secondary/50 transition-all group">
-      <div className={`w-16 h-16 rounded-full ${color} flex items-center justify-center mx-auto mb-3 text-white font-serif font-black text-xl group-hover:scale-105 transition-transform`}>
-        {initials}
-      </div>
-      <div className="font-serif font-bold text-primary text-sm">{member.name}</div>
+    <div className="bg-card rounded-xl p-5 shadow-card border border-border text-center hover:border-secondary/50 transition-all duration-500 group card-smooth">
+      {staffImage ? (
+        <div className="w-32 h-32 mx-auto mb-3 overflow-hidden group-hover:scale-110 transition-transform duration-500 border-2 border-border shadow-md rounded-lg group-hover:shadow-xl">
+          <img 
+            src={staffImage} 
+            alt={member.name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+      ) : (
+        <div className={`w-16 h-16 rounded-full ${color} flex items-center justify-center mx-auto mb-3 text-white font-serif font-black text-xl group-hover:scale-110 transition-transform duration-300`}>
+          {initials}
+        </div>
+      )}
+      <div className="font-serif font-bold text-primary text-sm group-hover:text-secondary transition-colors duration-300">{member.name}</div>
       <div className="text-xs text-muted-foreground mt-1">{member.role}</div>
     </div>
   );
@@ -62,8 +115,16 @@ function StaffCard({ member }: { member: typeof staffMembers[0] }) {
 export default function ModelStaffPage() {
   return (
     <main>
-      <section className="bg-primary text-primary-foreground py-16 md:py-24 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative bg-primary text-primary-foreground py-16 md:py-24 px-4 overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <img 
+            src={modelImg4} 
+            alt="Education model" 
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0 bg-primary/90" />
+        <div className="relative max-w-4xl mx-auto text-center z-10">
           <div className="inline-block px-3 py-1 bg-secondary/20 text-secondary font-bold text-xs uppercase tracking-widest rounded mb-4">
             Our Model & Staff
           </div>
@@ -77,6 +138,13 @@ export default function ModelStaffPage() {
       {/* Education Model */}
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
+          <div className="mb-10 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={modelImg1} 
+              alt="Educational approach" 
+              className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <div className="grid md:grid-cols-2 gap-12 items-start mb-16">
             <div>
               <h2 className="font-serif text-3xl font-bold text-primary mb-4">Our Educational Approach</h2>
@@ -110,13 +178,20 @@ export default function ModelStaffPage() {
 
           {/* Curriculum subjects */}
           <h2 className="font-serif text-3xl font-bold text-primary mb-8 text-center">Curriculum & Learning Areas</h2>
+          <div className="mb-8 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={modelImg2} 
+              alt="Curriculum learning" 
+              className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {curriculum.map((c) => (
-              <div key={c.title} className="bg-card p-6 rounded-xl shadow-card border border-border hover:border-secondary/50 transition-all group">
-                <div className="w-12 h-12 rounded-lg bg-secondary/10 group-hover:bg-secondary/20 flex items-center justify-center mb-4 transition-colors">
-                  <c.icon className="w-6 h-6 text-primary" />
+              <div key={c.title} className="bg-card p-6 rounded-xl shadow-card border border-border hover:border-secondary/50 transition-all duration-500 group card-smooth">
+                <div className="w-12 h-12 rounded-lg bg-secondary/10 group-hover:bg-secondary/20 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110">
+                  <c.icon className="w-6 h-6 text-primary group-hover:text-secondary transition-colors duration-300" />
                 </div>
-                <h3 className="font-serif font-bold text-primary mb-2">{c.title}</h3>
+                <h3 className="font-serif font-bold text-primary mb-2 group-hover:text-secondary transition-colors duration-300">{c.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{c.desc}</p>
               </div>
             ))}
@@ -160,6 +235,13 @@ export default function ModelStaffPage() {
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="font-serif text-3xl font-bold text-primary mb-4 text-center">Professional Development</h2>
+          <div className="mb-8 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={modelImg3} 
+              alt="Professional development" 
+              className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <p className="text-muted-foreground text-center mb-8">
             As part of their employment agreement, staff are required to study towards formal teaching qualifications. Qualified staff receiving regular training are crucial in maintaining a positive school culture.
           </p>

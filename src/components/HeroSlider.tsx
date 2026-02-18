@@ -40,7 +40,7 @@ const slides = [
   },
 ];
 
-const partners = [
+export const partners = [
   { src: b2gold, alt: "B2Gold Namibia", name: "B2Gold Namibia" },
   { src: fnb, alt: "FNB Namibia", name: "FNB" },
   { src: rossing, alt: "The Rössing Foundation", name: "The Rössing Foundation" },
@@ -51,79 +51,128 @@ const partners = [
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [animating, setAnimating] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const TRANSITION_DURATION = 600; // 600ms transition speed
+  const SLIDE_DISPLAY_TIME = 3000; // 3000ms (3 seconds) - slide stays on screen for 3 seconds
+  // Each slide displays for 3 seconds, then transitions to next slide
+
+  // Start timer immediately on mount
+  useEffect(() => {
+    if (!paused) {
+      timerRef.current = setInterval(() => {
+        setCurrent((prev) => (prev + 1) % slides.length);
+      }, SLIDE_DISPLAY_TIME);
+    }
+
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []); // Run once on mount
 
   const goTo = (index: number) => {
-    if (animating) return;
-    setAnimating(true);
     setCurrent(index);
-    setTimeout(() => setAnimating(false), 700);
   };
 
-  const next = () => goTo((current + 1) % slides.length);
-  const prev = () => goTo((current - 1 + slides.length) % slides.length);
+  const next = () => {
+    setCurrent((prev) => (prev + 1) % slides.length);
+  };
 
+  const prev = () => {
+    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  // Handle pause/resume
   useEffect(() => {
-    if (paused) return;
-    timerRef.current = setInterval(next, 6000);
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, [current, paused]);
+    if (paused) {
+      // Pause: clear the timer
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    } else {
+      // Resume: start the timer if it's not already running
+      if (!timerRef.current) {
+        timerRef.current = setInterval(() => {
+          setCurrent((prev) => (prev + 1) % slides.length);
+        }, SLIDE_DISPLAY_TIME);
+      }
+    }
+
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [paused]); // Only depend on paused
 
   return (
     <section
       className="relative w-full overflow-hidden"
-      style={{ height: "100vh", minHeight: "600px", maxHeight: "900px" }}
+      style={{ height: "70vh", minHeight: "400px", maxHeight: "600px" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Slides */}
-      {slides.map((slide, i) => (
-        <div
-          key={i}
-          className={`absolute inset-0 transition-opacity duration-700 ${i === current ? "opacity-100 z-10" : "opacity-0 z-0"}`}
-        >
-          <img
-            src={slide.image}
-            alt={slide.headline}
-            className={`w-full h-full object-cover ${i === current ? "kenburns" : ""}`}
-            loading={i === 0 ? "eager" : "lazy"}
-          />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 hero-overlay" />
-          {/* Gold bar at bottom */}
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-secondary" />
+      {/* Slides Container */}
+      <div 
+        className="relative w-full h-full"
+        style={{ 
+          display: 'flex',
+          transform: `translateX(-${current * 100}%)`, 
+          transition: `transform ${TRANSITION_DURATION}ms ease-in-out`,
+          willChange: 'transform'
+        }}
+      >
+        {slides.map((slide, i) => (
+          <div
+            key={i}
+            className="flex-shrink-0 w-full h-full relative"
+          >
+            <img
+              src={slide.image}
+              alt={slide.headline}
+              className="w-full h-full object-cover"
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+            {/* Gold bar at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-secondary" />
 
-          {/* Content */}
-          <div className={`absolute inset-0 flex flex-col justify-center z-20 px-6 md:px-12 lg:px-20 ${i === current ? "slide-in" : ""}`}>
-            <div className="max-w-3xl">
-              <div className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-bold rounded uppercase tracking-widest mb-4">
-                {slide.badge}
-              </div>
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-4 text-shadow">
-                {slide.headline}
-              </h1>
-              <p className="text-white/90 text-base sm:text-lg md:text-xl leading-relaxed mb-8 max-w-2xl text-shadow">
-                {slide.subtext}
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  to={slide.cta1.href}
-                  className="px-6 py-3 bg-secondary text-secondary-foreground font-bold rounded text-sm sm:text-base hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-lg"
-                >
-                  {slide.cta1.label}
-                </Link>
-                <Link
-                  to={slide.cta2.href}
-                  className="px-6 py-3 bg-transparent border-2 border-white text-white font-bold rounded text-sm sm:text-base hover:bg-white hover:text-primary transition-all transform hover:scale-105 flex items-center gap-2"
-                >
-                  {slide.cta2.label} <ArrowRight className="w-4 h-4" />
-                </Link>
+            {/* Content */}
+            <div className={`absolute inset-0 flex flex-col justify-center z-20 ${i === current ? "slide-in" : ""}`}>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div className="max-w-3xl">
+                  <div className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-bold rounded uppercase tracking-widest mb-4">
+                    {slide.badge}
+                  </div>
+                  <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-4 text-shadow">
+                    {slide.headline}
+                  </h1>
+                  <p className="text-white/90 text-base sm:text-lg md:text-xl leading-relaxed mb-8 max-w-2xl text-shadow">
+                    {slide.subtext}
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    <Link
+                      to={slide.cta1.href}
+                      className="px-6 py-3 bg-secondary text-secondary-foreground font-bold rounded text-sm sm:text-base hover:bg-secondary-dark transition-all transform hover:scale-105 shadow-lg"
+                    >
+                      {slide.cta1.label}
+                    </Link>
+                    <Link
+                      to={slide.cta2.href}
+                      className="px-6 py-3 bg-transparent border-2 border-white text-white font-bold rounded text-sm sm:text-base hover:bg-white hover:text-primary transition-all transform hover:scale-105 flex items-center gap-2"
+                    >
+                      {slide.cta2.label} <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
 
       {/* Arrows */}
       <button
@@ -142,7 +191,7 @@ export default function HeroSlider() {
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-30 flex gap-2.5">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-2.5">
         {slides.map((_, i) => (
           <button
             key={i}
@@ -151,29 +200,6 @@ export default function HeroSlider() {
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}
-      </div>
-
-      {/* Partners bar - positioned above the bottom */}
-      <div className="absolute bottom-28 left-0 right-0 z-30 bg-white/95 backdrop-blur-sm border-t-4 border-secondary shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8">
-            <span className="text-primary font-bold text-xs uppercase tracking-widest whitespace-nowrap flex-shrink-0">
-              Our Partners:
-            </span>
-            <div className="flex items-center justify-center sm:justify-start gap-6 sm:gap-10 flex-wrap">
-              {partners.map((p) => (
-                <div key={p.name} className="flex-shrink-0">
-                  <img
-                    src={p.src}
-                    alt={p.alt}
-                    className="h-10 sm:h-14 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
-                    title={p.name}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

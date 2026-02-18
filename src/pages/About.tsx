@@ -1,5 +1,15 @@
 import { Link } from "react-router-dom";
 import { BookOpen, Users, Globe, Heart, Award, Building, FileText, Video } from "lucide-react";
+// Import images - using different ones from HomeContent
+import aboutImg1 from "@/assets/IMG_1499-768x512.jpg";
+import aboutImg2 from "@/assets/IMG_7927-768x512.jpg";
+import aboutImg3 from "@/assets/IMG_8373-768x512.jpg";
+import aboutImg4 from "@/assets/IMG_9447-768x512.jpg";
+import aboutImg5 from "@/assets/IMG_9510-768x512.jpg";
+import aboutImg6 from "@/assets/IMG_9534-768x512.jpg";
+import aboutImg7 from "@/assets/IMG_9734-768x512.jpg";
+import aboutImg8 from "@/assets/IMG_9768-768x512.jpg";
+import aboutImg9 from "@/assets/N_36-768x512.jpg";
 
 const fastFacts = [
   { icon: Users, label: "Students Since 2016", value: "133+" },
@@ -49,7 +59,29 @@ export default function AboutPage() {
                 Primary schools in rural Namibia rarely provide accommodation, forcing parents to build makeshift shelters for their children near schools. Tragically, some children as young as 11 must live alone without the protection of their parents.
               </p>
             </div>
-            <div>
+            <div className="relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+              <img 
+                src={aboutImg1} 
+                alt="Rural Namibia challenge" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Solution */}
+      <section className="py-16 px-4 bg-muted/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-start">
+            <div className="relative rounded-2xl overflow-hidden shadow-card border border-border group order-2 md:order-1 card-smooth">
+              <img 
+                src={aboutImg2} 
+                alt="Nakayale solution" 
+                className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              />
+            </div>
+            <div className="order-1 md:order-2">
               <h2 className="font-serif text-3xl font-bold text-primary mb-4">The Solution</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Nakayale Private Academy for Orphans and Marginalised Children protects children from all dangers. It offers a holistic education, care, and development program with:
@@ -76,27 +108,39 @@ export default function AboutPage() {
       </section>
 
       {/* Dream / Vision / Mission */}
-      <section className="py-16 px-4 bg-muted/50">
+      <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 title: "Our Dream",
                 text: "We dream of a world where all children have access to an education that will level the playing field and give them equal opportunities in life.",
+                image: aboutImg3,
               },
               {
                 title: "Our Vision",
                 text: "To create a society free of exploitation, discrimination, and violence, to enable it to reach its ultimate socioeconomic potential.",
+                image: aboutImg4,
               },
               {
                 title: "Our Mission",
                 text: "To substantially improve the lives of disadvantaged people and children, with particular emphasis on their education and nourishment.",
+                image: aboutImg5,
               },
             ].map((item) => (
-              <div key={item.title} className="bg-card p-8 rounded-2xl shadow-card border border-border">
-                <div className="w-12 h-1 bg-secondary rounded mb-4" />
-                <h3 className="font-serif text-xl font-bold text-primary mb-3">{item.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+              <div key={item.title} className="bg-card rounded-2xl shadow-card border border-border overflow-hidden group hover:border-secondary/50 transition-all duration-500 card-smooth">
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={item.image} 
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                  />
+                </div>
+                <div className="p-8">
+                  <div className="w-12 h-1 bg-secondary rounded mb-4 group-hover:w-16 transition-all duration-300" />
+                  <h3 className="font-serif text-xl font-bold text-primary mb-3 group-hover:text-secondary transition-colors duration-300">{item.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -104,24 +148,35 @@ export default function AboutPage() {
       </section>
 
       {/* History */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="font-serif text-3xl font-bold text-primary mb-6 text-center">Our History</h2>
-          <div className="relative border-l-2 border-secondary pl-8 space-y-8">
-            {[
-              { year: "2016", text: "Nakayale Private Academy opens its doors, registering with the Ministry of Education, Arts and Culture (Ref. No. 8983) as a non-profit association under Section 21." },
-              { year: "2016–2022", text: "The first cohort completes Grades 0–7, building foundational literacy, numeracy, and life skills under our learner-centred rotation model." },
-              { year: "2023", text: "First graduates secure places at Karstveld Private Academy in Grootfontein. One student achieves the highest grades in Grade 9; all others rank among the top performers." },
-              { year: "Today", text: "82 students currently enrolled. 100% secondary school transition rate. Developing a credible, internationally recognised model for rural African education." },
-            ].map((item) => (
-              <div key={item.year} className="relative">
-                <div className="absolute -left-10 w-4 h-4 rounded-full bg-secondary border-2 border-primary-foreground shadow" />
-                <div className="bg-card p-5 rounded-xl shadow-card border border-border">
-                  <div className="font-serif font-black text-secondary text-lg mb-1">{item.year}</div>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+      <section className="py-16 px-4 bg-muted/50">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-start mb-12">
+            <div>
+              <h2 className="font-serif text-3xl font-bold text-primary mb-6">Our History</h2>
+            <div className="relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+              <img 
+                src={aboutImg6} 
+                alt="Nakayale history" 
+                className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+              />
+            </div>
+            </div>
+            <div className="relative border-l-2 border-secondary pl-8 space-y-8">
+              {[
+                { year: "2016", text: "Nakayale Private Academy opens its doors, registering with the Ministry of Education, Arts and Culture (Ref. No. 8983) as a non-profit association under Section 21." },
+                { year: "2016–2022", text: "The first cohort completes Grades 0–7, building foundational literacy, numeracy, and life skills under our learner-centred rotation model." },
+                { year: "2023", text: "First graduates secure places at Karstveld Private Academy in Grootfontein. One student achieves the highest grades in Grade 9; all others rank among the top performers." },
+                { year: "Today", text: "82 students currently enrolled. 100% secondary school transition rate. Developing a credible, internationally recognised model for rural African education." },
+              ].map((item) => (
+                <div key={item.year} className="relative">
+                  <div className="absolute -left-10 w-4 h-4 rounded-full bg-secondary border-2 border-primary-foreground shadow" />
+                  <div className="bg-card p-5 rounded-xl shadow-card border border-border">
+                    <div className="font-serif font-black text-secondary text-lg mb-1">{item.year}</div>
+                    <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -149,6 +204,13 @@ export default function AboutPage() {
           <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-10">
             Set in the Etunda region of Namibia, our campus provides everything a child needs to learn, grow, and thrive.
           </p>
+          <div className="mb-10 relative rounded-2xl overflow-hidden shadow-card border border-border group card-smooth">
+            <img 
+              src={aboutImg7} 
+              alt="Campus facilities" 
+              className="w-full h-96 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               "Classrooms with 1:15–20 teacher-student ratio",
@@ -214,6 +276,13 @@ export default function AboutPage() {
       <section className="py-16 px-4 bg-muted/50">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-serif text-3xl font-bold text-primary mb-10 text-center">Governance & Leadership</h2>
+          <div className="mb-10 relative rounded-2xl overflow-hidden shadow-card border border-border group max-w-4xl mx-auto card-smooth">
+            <img 
+              src={aboutImg8} 
+              alt="Leadership team" 
+              className="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+            />
+          </div>
           <div className="flex flex-wrap justify-center gap-6">
             {leadership.map((l) => (
               <div key={l.name} className="bg-card p-8 rounded-2xl shadow-card border border-border text-center w-64">
